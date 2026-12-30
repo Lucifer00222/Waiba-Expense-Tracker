@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Waiba Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Shared Header and Navigation -->
+    <header>
+        <nav id="navbar" aria-label="Main Navigation">
+            <a href="index.html" class="nav-brand">Waiba Expense Tracker</a>
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="items.html">Expenses</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="contact.html">About &amp; Contact</a></li>
+                <li id="auth-nav-item"><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Track Your Daily Expenses Easily</h1>
+                <p class="lead-para">
+                    Waiba Expense Tracker helps students and individuals record everyday spending
+                    in Nepalese Rupees (NPR), organize expenses by category, and understand monthly
+                    spending habits right in the browser.
+                </p>
+                <div class="btn-row">
+                    <a href="login.html" class="btn">Get Started</a>
+                    <a href="dashboard.html" class="btn btn-secondary">View Dashboard</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/images/hero-budget.png" alt="Illustration of personal expense tracking and budgeting">
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section-block">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <article class="card">
+                    <img src="assets/images/feature-track.png" alt="Notebook and calculator representing daily expense logging" class="feature-img">
+                    <h3>Easy Expense Logging</h3>
+                    <p>Add, edit, and delete daily expenses with category, date, payment method, and optional notes.</p>
+                </article>
+
+                <article class="card">
+                    <img src="assets/images/feature-dashboard.png" alt="Simple chart representing monthly expense summaries" class="feature-img">
+                    <h3>Clear Dashboard Summaries</h3>
+                    <p>View total expenses, this month's spending, transaction count, and your highest spending category automatically.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Saved Locally Per User</h3>
+                    <p>Your expenses are saved in your browser using localStorage and separated by your logged-in account.</p>
+                    <p class="note-text">Built strictly with HTML5, CSS3, and Vanilla JavaScript — no server or database required.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <aside class="card section-block">
+            <h2 class="section-title">How It Works</h2>
+            <ol class="clean-list">
+                <li><strong>Create an account:</strong> Go to the Login page and register with your name, email, and password.</li>
+                <li><strong>Record your expenses:</strong> Open the Expenses page to add daily spending in NPR (Rs.).</li>
+                <li><strong>Search &amp; filter:</strong> Find past records quickly by typing a keyword or filtering by category or month.</li>
+                <li><strong>Check your dashboard:</strong> Review automatic totals, monthly summaries, recent expenses, and category bars.</li>
+            </ol>
+        </aside>
+
+        <!-- Demo Video Section -->
+        <section class="card section-block">
+            <h2 class="section-title">Quick Walkthrough Video</h2>
+            <div class="video-wrapper">
+                <video controls preload="metadata">
+                    <source src="assets/videos/tracker-demo.mp4" type="video/mp4">
+                    Your browser does not support the HTML5 video tag.
+                </video>
+                <p class="note-text">A short local MP4 walkthrough showing how to use Waiba Expense Tracker.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer>
+        <p>&copy; 2026 Waiba Expense Tracker | BCA 2nd Semester Web Development Mini-Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
