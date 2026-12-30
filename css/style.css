@@ -1,0 +1,828 @@
+/* ==========================================================================
+   Waiba Expense Tracker — Refined External Stylesheet
+   Palette: Off-White (#F8FAFC), White (#FFFFFF), Deep Navy Slate (#0F172A),
+            Slate Grey (#64748B), Emerald Green (#10B981), Border (#E2E8F0),
+            Crimson Red (#DC2626), Warm Amber (#F59E0B)
+   Covers: Box Model, All 10 Selector Types, Flexbox, Grid, Transitions,
+           and Responsive Media Query (@media max-width: 768px)
+   ========================================================================== */
+
+/* 1. Universal Selector + Box Model */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Element (Type) Selectors */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+}
+
+p {
+    margin-bottom: 12px;
+    color: #0F172A;
+}
+
+a {
+    color: #059669;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+video {
+    width: 100%;
+    max-width: 780px;
+    border-radius: 6px;
+    border: 1px solid #E2E8F0;
+    background-color: #F1F5F9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+}
+
+header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+footer {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    text-align: center;
+    padding: 18px 16px;
+    font-size: 0.9rem;
+    margin-top: auto;
+    border-top: 1px solid #E2E8F0;
+}
+
+footer p {
+    color: #0F172A;
+    margin-bottom: 0;
+}
+
+/* 5. Grouping Selectors */
+h1, h2, h3 {
+    color: #0F172A;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 1.75rem;
+}
+
+h2 {
+    font-size: 1.18rem;
+}
+
+h3 {
+    font-size: 1.02rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-size: 0.94rem;
+    font-family: inherit;
+    color: #0F172A;
+    background-color: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94A3B8;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background-color: #F8FAFC;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* 4. ID Selectors */
+#navbar {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+#record-counter {
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+#login-form,
+#register-form,
+#expense-form,
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* 7. Child Combinator Selectors */
+#navbar > .nav-brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.2px;
+}
+
+.card > h3 {
+    color: #0F172A;
+    margin-bottom: 8px;
+}
+
+.hero > .hero-text {
+    flex: 1;
+}
+
+/* 6. Descendant Selectors */
+nav ul {
+    list-style: none;
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav ul li a {
+    color: #0F172A;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.93rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav ul li a:hover {
+    background-color: #F8FAFC;
+    color: #059669;
+}
+
+nav ul li a.active {
+    background-color: #ECFDF5;
+    color: #059669;
+    font-weight: 600;
+}
+
+/* Login link & Logout button — exact same size and shape (preserving user's black pill style) */
+#auth-nav-item > a,
+#auth-nav-item > a.active,
+#auth-nav-item button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    height: 36px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#auth-nav-item > a,
+#auth-nav-item > a.active {
+    background-color: #000000;
+    color: #FFFFFF;
+    border: 1px solid #000000;
+}
+
+#auth-nav-item > a:hover,
+#auth-nav-item > a.active:hover {
+    background-color: #059669;
+    border-color: #059669;
+    color: #FFFFFF;
+}
+
+.nav-user {
+    color: #0F172A;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: default;
+}
+
+.menu-toggle {
+    display: none;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #0F172A;
+    font-size: 1.15rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+table thead th {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+table tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 0.92rem;
+    color: #0F172A;
+    vertical-align: middle;
+}
+
+/* 9. Pseudo-classes */
+table tbody tr:nth-child(even) {
+    background-color: #FCFDFF;
+}
+
+table tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+/* 8. Attribute Selectors */
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="url"] {
+    background-color: #FFFFFF;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    margin-right: 6px;
+    accent-color: #10B981;
+}
+
+button[type="reset"] {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #E2E8F0;
+}
+
+button[type="reset"]:hover {
+    background-color: #F8FAFC;
+    color: #0F172A;
+}
+
+/* 10. Functional Pseudo-element (decorative lines/circles removed) */
+.required-label::after {
+    content: " *";
+    color: #DC2626;
+    font-weight: 700;
+}
+
+.lead-para::first-letter {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+/* 3. Class Selectors & Reusable Components */
+.card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 22px;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.section-header-row .section-title {
+    margin-bottom: 0;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #10B981;
+    color: #FFFFFF;
+    border: 1px solid #10B981;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #059669;
+    border-color: #059669;
+}
+
+.btn:active {
+    background-color: #047857;
+}
+
+.btn-secondary {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #E2E8F0;
+}
+
+.btn-secondary:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+/* Solid Crimson Login / Register Submit & Logout Buttons */
+.btn-danger,
+#login-form button[type="submit"],
+#register-form button[type="submit"] {
+    background-color: #000000;
+    color: #FFFFFF;
+    border: 1px solid #000000;
+}
+
+.btn-danger:hover,
+#login-form button[type="submit"]:hover,
+#register-form button[type="submit"]:hover {
+    background-color: #059669;
+    border-color: #059669;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.83rem;
+}
+
+.btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hero {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    color: #0F172A;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 400px;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.page-intro {
+    margin-bottom: 20px;
+}
+
+.section-block {
+    margin-bottom: 24px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-img {
+    height: 148px;
+    width: 100%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 1px solid #E2E8F0;
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Dashboard 4 KPI Cards — Consistent White Cards, Tabular Numbers */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.summary-card p {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-grid .summary-card:nth-child(4) .summary-value {
+    font-size: 1.15rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.inline-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: #0F172A;
+}
+
+.tab-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-btn:hover {
+    color: #0F172A;
+    border-color: #CBD5E1;
+}
+
+.tab-btn.active {
+    background-color: #0F172A;
+    color: #FFFFFF;
+    border-color: #0F172A;
+}
+
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.filter-bar > input,
+.filter-bar > select {
+    flex: 1;
+    min-width: 170px;
+    background-color: #FFFFFF;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+}
+
+.empty-row td {
+    text-align: center;
+    color: #0F172A;
+    padding: 20px;
+    font-style: italic;
+}
+
+.alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.91rem;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.alert-success {
+    background-color: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+}
+
+.alert-error {
+    background-color: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+.alert-info {
+    background-color: #FFFBEB;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+}
+
+.editing-mode {
+    border: 1px solid #10B981;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Consistent Category Labels (Clean Plain Text — No Backgrounds or Pills) */
+.cat-badge {
+    display: inline-block;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cat-food { color: #92400E; }
+.cat-transportation { color: #075985; }
+.cat-education { color: #5B21B6; }
+.cat-shopping { color: #9D174D; }
+.cat-entertainment { color: #3730A3; }
+.cat-health { color: #065F46; }
+.cat-bills { color: #991B1B; }
+.cat-others { color: #0F172A; }
+
+.category-bar-item {
+    margin-bottom: 14px;
+}
+
+.category-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: #F1F5F9;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: #10B981;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
+
+.bar-food { background-color: #F59E0B; }
+.bar-transportation { background-color: #0284C7; }
+.bar-education { background-color: #7C3AED; }
+.bar-shopping { background-color: #DB2777; }
+.bar-entertainment { background-color: #4F46E5; }
+.bar-health { background-color: #10B981; }
+.bar-bills { background-color: #DC2626; }
+.bar-others { background-color: #64748B; }
+
+.clean-list {
+    padding-left: 20px;
+    color: #0F172A;
+}
+
+.clean-list li {
+    margin-bottom: 8px;
+}
+
+.recent-list {
+    list-style: none;
+}
+
+.recent-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 0.92rem;
+}
+
+.recent-list li:last-child {
+    border-bottom: none;
+}
+
+.recent-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.recent-title {
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.recent-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #0F172A;
+}
+
+.video-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.note-text {
+    font-size: 0.87rem;
+    color: #0F172A;
+}
+
+.text-right,
+.amount-cell {
+    text-align: right;
+}
+
+.amount-cell {
+    font-weight: 600;
+    color: #0F172A;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.actions-cell {
+    white-space: nowrap;
+    display: flex;
+    gap: 6px;
+}
+
+/* ==========================================================================
+   Responsive Media Query (max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    nav ul li {
+        justify-content: space-between;
+    }
+
+    nav ul li a {
+        display: block;
+        width: 100%;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .features-grid,
+    .two-col-grid,
+    .summary-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-row {
+        flex-direction: column;
+    }
+
+    .filter-bar > input,
+    .filter-bar > select {
+        min-width: 100%;
+    }
+}
