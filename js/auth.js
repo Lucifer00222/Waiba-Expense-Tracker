@@ -1,8 +1,3 @@
-/* ==========================================================================
-   auth.js — User Registration, Login, Session Handling & Logout
-   Loaded on login.html only.
-   Note: Uses localStorage for academic demonstration only.
-   ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
     const authFormsPanel = document.getElementById("auth-forms-panel");

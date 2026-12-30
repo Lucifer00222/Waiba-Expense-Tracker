@@ -1,7 +1,3 @@
-/* ==========================================================================
-   expenses.js — Expense CRUD (items.html) & Dashboard Summaries (dashboard.html)
-   Uses safe DOM creation (createElement + textContent) for all user-typed data.
-   ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
     const currentUser = getCurrentUser();

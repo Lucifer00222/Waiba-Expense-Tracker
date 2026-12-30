@@ -1,7 +1,3 @@
-/* ==========================================================================
-   script.js — Shared Helpers, Navigation, Auth Bar & Contact Form
-   Loaded on all 5 HTML pages.
-   ========================================================================== */
 
 const STORAGE_KEYS = {
     USERS: "pet_users",
@@ -118,7 +114,7 @@ function setupContactForm() {
         }
 
         messageBox.className = "alert alert-success";
-        messageBox.innerText = `Thank you, ${fullName}! Your message was validated locally (preferred reply: ${replyMethod}). Note: no real email was sent because this is a front-end student project.`;
+        messageBox.innerText = `Thank you, ${fullName}! Your message was validated locally (no message will be sent because it is just a demo project)`;
         contactForm.reset();
     });
 }
