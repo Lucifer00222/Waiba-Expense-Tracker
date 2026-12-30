@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Expenses | Waiba Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Shared Header and Navigation -->
+    <header>
+        <nav id="navbar" aria-label="Main Navigation">
+            <a href="index.html" class="nav-brand">Waiba Expense Tracker</a>
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="items.html" class="active">Expenses</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="contact.html">About &amp; Contact</a></li>
+                <li id="auth-nav-item"><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        <section class="page-intro">
+            <h1 class="section-title">Manage Personal Expenses</h1>
+            <p>Add, edit, delete, search, and filter your daily expenses in Nepalese Rupees (NPR).</p>
+        </section>
+
+        <!-- Shown when user is NOT logged in -->
+        <section id="login-required-card" class="card hidden">
+            <h2>Login Required</h2>
+            <p>Please login or create an account to record and view your personal expenses.</p>
+            <a href="login.html" class="btn">Go to Login</a>
+        </section>
+
+        <!-- Expense Form Section -->
+        <section id="expense-form-card" class="card section-block auth-only">
+            <h2 id="form-heading">Add New Expense</h2>
+            <form id="expense-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="expense-title" class="required-label">Expense Title</label>
+                        <input type="text" id="expense-title" placeholder="e.g., College Canteen Lunch" minlength="2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-amount" class="required-label">Amount (NPR / Rs.)</label>
+                        <input type="number" id="expense-amount" placeholder="e.g., 250" min="1" max="10000000" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-category" class="required-label">Category</label>
+                        <select id="expense-category" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="Food">Food</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Education">Education</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-date" class="required-label">Date</label>
+                        <input type="date" id="expense-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-payment">Payment Method</label>
+                        <select id="expense-payment">
+                            <option value="Cash">Cash</option>
+                            <option value="eSewa">eSewa</option>
+                            <option value="Khalti">Khalti</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Card">Card</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="expense-note">Note (Optional)</label>
+                        <textarea id="expense-note" rows="2" placeholder="Add a short note about this expense..."></textarea>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" id="expense-submit-btn" class="btn">Add Expense</button>
+                    <button type="reset" class="btn">Reset Form</button>
+                    <a href="dashboard.html" class="btn btn-secondary">View Dashboard</a>
+                </div>
+
+                <div id="expense-message" role="status"></div>
+            </form>
+        </section>
+
+        <!-- Search, Filter & Expense Table Section -->
+        <section id="expense-list-card" class="card auth-only">
+            <div class="section-header-row">
+                <h2 class="section-title">Saved Expenses</h2>
+                <a href="#expense-form-card" class="btn btn-secondary btn-small">Back to Add Expense</a>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="search-input" placeholder="Search by title or note...">
+                <select id="filter-category">
+                    <option value="All">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Education">Education</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Others">Others</option>
+                </select>
+                <select id="filter-month">
+                    <option value="All">All Months</option>
+                </select>
+                <button type="button" id="clear-filters-btn" class="btn btn-secondary">Clear Filters</button>
+            </div>
+
+            <p id="record-counter">Total Expenses Saved: 0</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Payment</th>
+                            <th class="text-right">Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-table-body">
+                        <tr class="empty-row">
+                            <td colspan="6">No expenses recorded yet. Add your first expense above.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer>
+        <p>&copy; 2026 Waiba Expense Tracker | BCA 2nd Semester Web Development Mini-Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/expenses.js"></script>
+</body>
+</html>
