@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Waiba Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Shared Header and Navigation -->
+    <header>
+        <nav id="navbar" aria-label="Main Navigation">
+            <a href="index.html" class="nav-brand">Waiba Expense Tracker</a>
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="items.html">Expenses</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="contact.html">About &amp; Contact</a></li>
+                <li id="auth-nav-item"><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        <section class="page-intro">
+            <h1 class="section-title">Expense Dashboard</h1>
+            <p>All numbers below are calculated automatically from your saved expenses in NPR (Rs.).</p>
+        </section>
+
+        <!-- Shown when user is NOT logged in -->
+        <section id="login-required-card" class="card hidden">
+            <h2>Login Required</h2>
+            <p>Please login to view your personal expense dashboard and summaries.</p>
+            <a href="login.html" class="btn">Go to Login</a>
+        </section>
+
+        <div id="dashboard-section" class="auth-only">
+            <!-- Four Summary Cards -->
+            <section class="summary-grid" aria-label="Expense Summary">
+                <article class="summary-card">
+                    <p>Total Expenses</p>
+                    <div id="stat-total-expenses" class="summary-value">Rs. 0.00</div>
+                </article>
+
+                <article class="summary-card">
+                    <p>This Month's Expenses</p>
+                    <div id="stat-month-expenses" class="summary-value">Rs. 0.00</div>
+                </article>
+
+                <article class="summary-card">
+                    <p>Total Transactions</p>
+                    <div id="stat-total-transactions" class="summary-value">0</div>
+                </article>
+
+                <article class="summary-card">
+                    <p>Top Category</p>
+                    <div id="stat-top-category" class="summary-value">None yet</div>
+                </article>
+            </section>
+
+            <!-- Category Breakdown & Recent Expenses -->
+            <div class="two-col-grid section-block">
+                <section class="card">
+                    <h2 class="section-title">Category-Wise Spending</h2>
+                    <div id="category-bars-container">
+                        <p class="note-text">No expenses recorded yet.</p>
+                    </div>
+                </section>
+
+                <aside class="card">
+                    <h2 class="section-title">Recent 5 Expenses</h2>
+                    <ul id="recent-expenses-list" class="recent-list">
+                        <li class="note-text">No recent expenses yet.</li>
+                    </ul>
+                </aside>
+            </div>
+
+            <!-- Monthly Summary Table -->
+            <section class="card section-block">
+                <h2 class="section-title">Monthly Summary</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month (YYYY-MM)</th>
+                                <th>Transactions</th>
+                                <th class="text-right">Total Spent</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthly-summary-body">
+                            <tr class="empty-row">
+                                <td colspan="3">No monthly data available yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Full Expense History Table -->
+            <section class="card">
+                <div class="btn-row" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <h2 class="section-title" style="margin-bottom: 0;">Expense History</h2>
+                    <a href="items.html" class="btn btn-small">Add / Manage Expenses</a>
+                </div>
+                <p id="record-counter">Total Expenses Saved: 0</p>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Payment</th>
+                                <th class="text-right">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-history-body">
+                            <tr class="empty-row">
+                                <td colspan="5">No expenses recorded yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer>
+        <p>&copy; 2026 Waiba Expense Tracker | BCA 2nd Semester Web Development Mini-Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/expenses.js"></script>
+</body>
+</html>

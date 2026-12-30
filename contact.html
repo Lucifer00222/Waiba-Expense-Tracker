@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About &amp; Contact | Waiba Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Shared Header and Navigation -->
+    <header>
+        <nav id="navbar" aria-label="Main Navigation">
+            <a href="index.html" class="nav-brand">Waiba Expense Tracker</a>
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="items.html">Expenses</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="contact.html" class="active">About &amp; Contact</a></li>
+                <li id="auth-nav-item"><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        <section class="page-intro">
+            <h1 class="section-title">About &amp; Contact</h1>
+            <p class="lead-para">
+                Learn more about the Waiba Expense Tracker mini-project, its objectives,
+                the technologies used, and send feedback using the client-side demo form below.
+            </p>
+        </section>
+
+        <div class="two-col-grid section-block">
+            <!-- Developer & Project Info -->
+            <aside class="card">
+                <img src="assets/images/about-student.png" alt="Student developer working on a web project">
+                <h3>About This Project</h3>
+                <p>
+                    Waiba Expense Tracker is a BCA 2nd-semester Web Development mini-project
+                    built to practice core front-end fundamentals and client-side data management
+                    in Nepalese Rupees (NPR).
+                </p>
+
+                <h3>Project Objectives</h3>
+                <ol class="clean-list">
+                    <li>Build a clean 5-page responsive HTML5 website.</li>
+                    <li>Demonstrate CSS3 selectors, layouts, transitions, and media queries.</li>
+                    <li>Use Vanilla JavaScript, safe DOM manipulation, and <code>localStorage</code>.</li>
+                    <li>Support user-specific expense CRUD and automatic dashboard summaries.</li>
+                </ol>
+
+                <h3>Technologies Used</h3>
+                <ul class="clean-list">
+                    <li>HTML5 (Semantic tags, forms, tables, media)</li>
+                    <li>CSS3 (External stylesheet, Flexbox, Grid, responsive design)</li>
+                    <li>JavaScript ES6 &amp; DOM Manipulation</li>
+                    <li>Browser <code>localStorage</code></li>
+                    <li>Git &amp; GitHub</li>
+                </ul>
+
+                <p class="note-text"><strong>Developer:</strong> BCA 2nd Semester Student (Update with your name &amp; GitHub link before submission)</p>
+            </aside>
+
+            <!-- Client-Side Contact Form -->
+            <section class="card">
+                <h2 class="section-title">Send Feedback (Demo Form)</h2>
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="contact-name" class="required-label">Full Name</label>
+                        <input type="text" id="contact-name" placeholder="Enter your full name" minlength="2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-email" class="required-label">Email Address</label>
+                        <input type="email" id="contact-email" placeholder="example@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-phone">Phone Number (Optional)</label>
+                        <input type="tel" id="contact-phone" placeholder="98XXXXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-url">GitHub / Portfolio URL (Optional)</label>
+                        <input type="url" id="contact-url" placeholder="https://github.com/username">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Reply Method</label>
+                        <div class="btn-row">
+                            <label class="inline-option">
+                                <input type="radio" name="reply-method" value="Email" checked> Email
+                            </label>
+                            <label class="inline-option">
+                                <input type="radio" name="reply-method" value="Phone"> Phone
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <select id="contact-subject">
+                            <option value="General Feedback">General Feedback</option>
+                            <option value="Bug Report">Bug Report</option>
+                            <option value="Suggestion">Suggestion</option>
+                            <option value="Academic Inquiry">Academic Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-text" class="required-label">Message</label>
+                        <textarea id="contact-text" rows="4" placeholder="Write at least 10 characters..." minlength="10" required></textarea>
+                    </div>
+
+                    <div class="inline-option">
+                        <input type="checkbox" id="contact-ack" required>
+                        <label for="contact-ack">I understand this demo form validates locally and does not send emails.</label>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn">Submit Feedback</button>
+                        <button type="reset" class="btn">Clear</button>
+                    </div>
+
+                    <div id="contact-message" role="status"></div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer>
+        <p>&copy; 2026 Waiba Expense Tracker | BCA 2nd Semester Web Development Mini-Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
