@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login &amp; Register | Waiba Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Shared Header and Navigation -->
+    <header>
+        <nav id="navbar" aria-label="Main Navigation">
+            <a href="index.html" class="nav-brand">Waiba Expense Tracker</a>
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="items.html">Expenses</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="contact.html">About &amp; Contact</a></li>
+                <li id="auth-nav-item"><a href="login.html" class="active">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        <section class="page-intro">
+            <h1 class="section-title">Account Access</h1>
+            <p>Login or register to save and manage your personal expenses separately in this browser.</p>
+        </section>
+
+        <div class="two-col-grid">
+            <!-- Left Visual & Academic Notice -->
+            <aside class="card">
+                <img src="assets/images/login-banner.png" alt="Illustration for personal account sign-in">
+                <h3>Academic Demo Notice</h3>
+                <p class="note-text">
+                    This project stores registered accounts and passwords in browser <code>localStorage</code>
+                    for academic demonstration only. It is <strong>not</strong> intended for real-world
+                    or production security. Please use a simple demo password.
+                </p>
+            </aside>
+
+            <!-- Right Auth Card -->
+            <section class="card">
+                <!-- Shown when already logged in -->
+                <div id="logged-in-panel" class="hidden">
+                    <h2>Welcome Back!</h2>
+                    <p id="welcome-user-text">You are currently logged in.</p>
+                    <div class="btn-row">
+                        <a href="items.html" class="btn">Manage Expenses</a>
+                        <a href="dashboard.html" class="btn btn-secondary">Open Dashboard</a>
+                        <button type="button" id="panel-logout-btn" class="btn btn-danger">Logout</button>
+                    </div>
+                </div>
+
+                <!-- Shown when logged out -->
+                <div id="auth-forms-panel">
+                    <div class="tab-row">
+                        <button type="button" id="tab-login" class="tab-btn active">Login</button>
+                        <button type="button" id="tab-register" class="tab-btn">Register</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="login-form" novalidate>
+                        <div class="form-group">
+                            <label for="login-email" class="required-label">Email Address</label>
+                            <input type="email" id="login-email" placeholder="example@gmail.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password" class="required-label">Password</label>
+                            <input type="password" id="login-password" placeholder="Enter your password" minlength="6" required>
+                        </div>
+
+                        <div class="inline-option">
+                            <input type="checkbox" id="show-login-password">
+                            <label for="show-login-password">Show password</label>
+                        </div>
+
+                        <div class="inline-option">
+                            <input type="checkbox" id="remember-email">
+                            <label for="remember-email">Remember my email</label>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="submit" class="btn">Login</button>
+                            <button type="reset" class="btn">Reset</button>
+                        </div>
+
+                        <div id="login-message" role="status"></div>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="register-form" class="hidden" novalidate>
+                        <div class="form-group">
+                            <label for="reg-name" class="required-label">Full Name</label>
+                            <input type="text" id="reg-name" placeholder="Enter your full name" minlength="2" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-email" class="required-label">Email Address</label>
+                            <input type="email" id="reg-email" placeholder="example@gmail.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-password" class="required-label">Password</label>
+                            <input type="password" id="reg-password" placeholder="At least 6 characters" minlength="6" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-confirm" class="required-label">Confirm Password</label>
+                            <input type="password" id="reg-confirm" placeholder="Re-enter password" minlength="6" required>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="submit" class="btn">Create Account</button>
+                            <button type="reset" class="btn">Reset</button>
+                        </div>
+
+                        <div id="register-message" role="status"></div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer>
+        <p>&copy; 2026 Waiba Expense Tracker | BCA 2nd Semester Web Development Mini-Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
